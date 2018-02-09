@@ -1,4 +1,6 @@
-To generate meaningful results, this plugin must be able to parse correctly your code. Unfortunately, SQL syntax is very complex and has thousands of variations. Starting from the version 2.1, this plugin has an error recovery mechanism on command level.
+To generate meaningful results, this plugin must be able to parse correctly your code. Unfortunately, SQL syntax is very complex and has thousands of variations and since most of the coding rules target common SQL commands, it's not viable to implement the full SQL syntax.
+
+Starting from the version 2.1, this plugin has an error recovery mechanism. This allows the parser to ignore invalid or unrecognized syntax and still report coding rules violation on the other commands of the file.
 
 This feature is enabled by default, but it can be disabled using the property `sonar.plsql.errorRecoveryEnabled=false`.
 
