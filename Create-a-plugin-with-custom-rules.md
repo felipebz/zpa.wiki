@@ -12,7 +12,7 @@ It is important to note that the `sonar-packaging-maven-plugin` is required and 
 
 # Creating the repository
 
-SonarQube groups the rules in repositories, so we need to declare a repository first. You can just change the repository key and name in the [PlSqlCustomRulesPlugin class](https://github.com/felipebz/sonar-plsql/blob/master/plsql-custom-rules/src/main/java/com/company/plsql/PlSqlCustomRulesPlugin.java).
+SonarQube groups the rules in repositories, so we need to declare a repository first. You can just change the repository key and name in the [PlSqlCustomRulesDefinition class](https://github.com/felipebz/sonar-plsql/blob/master/plsql-custom-rules/src/main/java/com/company/plsql/PlSqlCustomRulesDefinition.java).
 
 # Writing a check
 
