@@ -122,7 +122,8 @@ If you developed a custom plugin targeting an older version, the pom.xml file pr
 
 You need to:
 * Remove the line `<type>sonar-plugin</type>` from the sonar-plsql-open-plugin dependency
-* Remove the line `<basePlugin>plsqlopen</basePlugin>` from sonar-packaging-maven-plugin configutation
+* Remove the line `<basePlugin>plsqlopen</basePlugin>` from sonar-packaging-maven-plugin configuration
+* Declare explicitly every other dependency you need in your pom.xml file. Example: if you need Guava declare a dependency on it, don't use the version packaged in `sonar-plsql-open-plugin`.
 
 In your classes, you will need to reimport many classes that are now located in the  `org.sonar.plugins.plsqlopen.api.*` package.
 
