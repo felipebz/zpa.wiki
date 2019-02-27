@@ -31,7 +31,7 @@ SonarQube groups the rules in repositories, so we need to declare a repository f
 
 ## Writing a check
 
-To create a check, you can create a subclass of `org.sonar.plsqlopen.checks.AbstractBaseCheck`. You can use the `org.sonar.check.Rule` and `org.sonar.plugins.plsqlopen.api.annnotations.ConstantRemediation` annotations to configure the check metadata (name, description, key...).
+To create a check, you can create a subclass of `org.sonar.plugins.plsqlopen.api.checks.PlSqlCheck`. You can use the `org.sonar.check.Rule` and `org.sonar.plugins.plsqlopen.api.annnotations.ConstantRemediation` annotations to configure the check metadata (name, description, key...).
 
 Very often you'll need to override just two methods:
 * `init()`: subscribe to the desired grammar rules
