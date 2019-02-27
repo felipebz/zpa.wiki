@@ -13,7 +13,7 @@
 
 # Creating a new plugin
 
-The easiest way to extend the z PL/SQL Analyzer plugin with custom coding rules is to grab the template project from there and import in your favorite IDE: https://github.com/felipebz/sonar-plsql/tree/master/plsql-custom-rules
+The easiest way to extend the Z PL/SQL Analyzer plugin with custom coding rules is to grab the template project from there and import in your favorite IDE: https://github.com/felipebz/sonar-plsql/tree/master/plsql-custom-rules
 
 ## Customizing the pom.xml
 
