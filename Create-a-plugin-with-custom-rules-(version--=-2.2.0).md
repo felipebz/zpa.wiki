@@ -71,7 +71,7 @@ select *
 --     ^^^^
 ```
 
-The `-- Noncompliant` comment is required to indicate that you are expecting a issue in this line. The double braces contains the message that you expects to see in the SonarQube UI.
+The `-- Noncompliant` comment is required to indicate that you are expecting an issue in this line. The double braces contain the message that you expect to see in the SonarQube UI.
 
 Optionally, you can indicate the precise location of the issue using carets (like this example, with carets pointing to the "user" word).
 
