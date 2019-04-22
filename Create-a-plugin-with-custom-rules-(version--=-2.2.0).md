@@ -1,8 +1,8 @@
-The easiest way to extend the SonarQube PL/SQL Community plugin with custom coding rules is to grab the template project from there and import in your favorite IDE: https://github.com/felipebz/sonar-plsql/tree/f542b4f6cf366bc57c7a9f51358d61cd7d5914a0/plsql-custom-rules
+The easiest way to extend the SonarQube PL/SQL Community plugin with custom coding rules is to grab the template project from there and import in your favorite IDE: https://github.com/felipebz/zpa/tree/f542b4f6cf366bc57c7a9f51358d61cd7d5914a0/plsql-custom-rules
 
 # Customizing the pom.xml
 
-Before diving into code, you probably want to customize some properties in the [pom.xml file](https://github.com/felipebz/sonar-plsql/blob/f542b4f6cf366bc57c7a9f51358d61cd7d5914a0/plsql-custom-rules/pom.xml).
+Before diving into code, you probably want to customize some properties in the [pom.xml file](https://github.com/felipebz/zpa/blob/f542b4f6cf366bc57c7a9f51358d61cd7d5914a0/plsql-custom-rules/pom.xml).
 
 Properties such as `groupId`, `artifactId`, `version`, `name` and `description` can be freely modified.
 
@@ -12,7 +12,7 @@ It is important to note that the `sonar-packaging-maven-plugin` is required and 
 
 # Creating the repository
 
-SonarQube groups the rules in repositories, so we need to declare a repository first. You can just change the repository key and name in the [PlSqlCustomRulesDefinition class](https://github.com/felipebz/sonar-plsql/blob/f542b4f6cf366bc57c7a9f51358d61cd7d5914a0/plsql-custom-rules/src/main/java/com/company/plsql/PlSqlCustomRulesDefinition.java).
+SonarQube groups the rules in repositories, so we need to declare a repository first. You can just change the repository key and name in the [PlSqlCustomRulesDefinition class](https://github.com/felipebz/zpa/blob/f542b4f6cf366bc57c7a9f51358d61cd7d5914a0/plsql-custom-rules/src/main/java/com/company/plsql/PlSqlCustomRulesDefinition.java).
 
 # Writing a check
 
@@ -24,7 +24,7 @@ Very often you'll need to override just two methods:
 
 Suppose you want to write a rule that check for DMLs targeting the USER table. First of all, we need to check the AST to plan how to write the check. The AST can be verified with the sslr-plsql-toolkit project:
 
-![](https://raw.githubusercontent.com/wiki/felipebz/sonar-plsql/img/sslr-toolkit.png)
+![](https://raw.githubusercontent.com/wiki/felipebz/zpa/img/sslr-toolkit.png)
 
 Let's start subscribing the DML_TABLE_EXPRESSION_CLAUSE rule:
 
@@ -46,7 +46,7 @@ public void visitNode(AstNode node) {
 }
 ```
 
-After create the rule, you need to add it to the [check list](https://github.com/felipebz/sonar-plsql/blob/f542b4f6cf366bc57c7a9f51358d61cd7d5914a0/plsql-custom-rules/src/main/java/com/company/plsql/PlSqlCustomRulesDefinition.java#L20).
+After create the rule, you need to add it to the [check list](https://github.com/felipebz/zpa/blob/f542b4f6cf366bc57c7a9f51358d61cd7d5914a0/plsql-custom-rules/src/main/java/com/company/plsql/PlSqlCustomRulesDefinition.java#L20).
 
 # Testing the check
 
