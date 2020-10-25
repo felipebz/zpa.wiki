@@ -6,9 +6,11 @@ Default value: sql,pkg,pks,pkb
 
 **sonar.zpa.forms.metadata**  
 Path to the JSON file with the Oracle Forms metadata.  
+More info: [Oracle Forms support](https://github.com/felipebz/zpa/wiki/Oracle-Forms-support)
 
 **sonar.zpa.errorRecoveryEnabled**  
 Defines mode for error handling of parsing errors. 'False' (strict) breaks after an error or 'True' (tolerant, default) continues.  
-Default value: true
+Default value: true  
+More info: [Error recovery](https://github.com/felipebz/zpa/wiki/Error-recovery)
 
 ![](https://felipezorzo.com.br/images/zpa/supported-properties.png)
