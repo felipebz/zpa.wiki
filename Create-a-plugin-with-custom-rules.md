@@ -1,6 +1,6 @@
 **WARNING: the documentation below uses the latest API version. If you want the documentation for older releases, please go to:**
 
-* [Create a plugin with custom rules (version = 2.2.0)](https://github.com/felipebz/zpa/wiki/Create-a-plugin-with-custom-rules-(version--=-2.2.0))
+* [Create a plugin with custom rules (version = 2.4.0)](https://github.com/felipebz/zpa/wiki/Create-a-plugin-with-custom-rules-(version--=-2.4.0))
 
 ***
 
@@ -13,25 +13,37 @@
 
 # Creating a new plugin
 
-The easiest way to extend the Z PL/SQL Analyzer plugin with custom coding rules is to grab the template project from there and import in your favorite IDE: https://github.com/felipebz/zpa/tree/master/plsql-custom-rules
+The easiest way to extend the SonarQube PL/SQL Community plugin with custom coding rules is to grab the template project from there and import in your favorite IDE: https://github.com/felipebz/zpa/tree/3.0.0/plsql-custom-rules
 
-## Customizing the pom.xml
+The example project can be compiled using Maven or Gradle.
 
-Before diving into code, you probably want to customize some properties in the [pom.xml file](https://github.com/felipebz/zpa/blob/master/plsql-custom-rules/pom.xml).
+## Customizing the pom.xml (if you're using Maven)
+
+You probably want to customize some properties in the [pom.xml file](https://github.com/felipebz/zpa/blob/3.0.0/plsql-custom-rules/pom.xml).
 
 Properties such as `groupId`, `artifactId`, `version`, `name` and `description` can be freely modified.
 
-The `sonar-plugin-api` dependency represents the minimum version of SonarQube your plugin will support. You also need a dependency on the `sonar-plsql-open-plugin` and, optionally, a dependency on `plsql-checks-testkit` for easier testing.
+The `sonar-plugin-api` dependency represents the minimum version of SonarQube your plugin will support. You also need a dependency on the `sonar-zpa-plugin` and, optionally, a dependency on `zpa-checks-testkit` for easier testing.
 
 It is important to note that the `sonar-packaging-maven-plugin` is required and it contains the entry point of the plugin, as provided in the property `pluginClass`. If you refactor the code or rename the class extending org.sonar.api.SonarPlugin, you will have to change this configuration.
 
+## Customizing the build.gradle.kts (if you're using Gradle)
+
+You probably want to customize some properties in the [build.gradle.kts file](https://github.com/felipebz/zpa/blob/3.0.0/plsql-custom-rules/build.gradle.kts).
+
+Properties such as `group`, `version` and `description` can be freely modified.
+
+The `sonar-plugin-api` dependency represents the minimum version of SonarQube your plugin will support. You also need a `compileOnly` dependency on the `sonar-zpa-plugin` and, optionally, a `testImplementation` dependency on `zpa-checks-testkit` for easier testing.
+
+It is important to note that you'll may need to update the values in [attributes map](https://github.com/felipebz/zpa/blob/3.0.0/plsql-custom-rules/build.gradle.kts#L44) of the `jar` task.
+
 ## Creating the repository
 
-SonarQube groups the rules in repositories, so we need to declare a repository first. You can just change the repository key and name in the [PlSqlCustomRulesDefinition class](https://github.com/felipebz/zpa/blob/master/plsql-custom-rules/src/main/java/com/company/plsql/PlSqlCustomRulesDefinition.java).
+SonarQube groups the rules in repositories, so we need to declare a repository first. You can just change the repository key and name in the [PlSqlCustomRulesDefinition class](https://github.com/felipebz/zpa/blob/3.0.0/plsql-custom-rules/src/main/java/com/company/plsql/PlSqlCustomRulesDefinition.java).
 
 ## Writing a check
 
-To create a check, you can create a subclass of `org.sonar.plugins.plsqlopen.api.checks.PlSqlCheck`. You can use the `org.sonar.check.Rule` and `org.sonar.plugins.plsqlopen.api.annnotations.ConstantRemediation` annotations to configure the check metadata (name, description, key...).
+To create a check, you can create a subclass of `org.sonar.plugins.plsqlopen.api.checks.PlSqlCheck`. You can use the `org.sonar.check.Rule` and `org.sonar.plugins.plsqlopen.api.annotations.ConstantRemediation` annotations to configure the check metadata (name, description, key...).
 
 Very often you'll need to override just two methods:
 * `init()`: subscribe to the desired grammar rules
@@ -53,7 +65,7 @@ Every instance of the DML_TABLE_EXPRESSION_CLAUSE rule will trigger the visitNod
 
 ```java
 public void visitNode(AstNode node) {
-    AstNode table = node.getFirstChild(DmlGrammar.TABLE_REFERENCE);
+    AstNode table = node.getFirstChildOrNull(DmlGrammar.TABLE_REFERENCE);
 
     if (table != null && table.getTokenOriginalValue().equalsIgnoreCase("user")) {
         addIssue(table, "Replace this query by a function of the USER_WRAPPER package.");
@@ -61,7 +73,7 @@ public void visitNode(AstNode node) {
 }
 ```
 
-After create the rule, you need to add it to the [check list](https://github.com/felipebz/zpa/blob/master/plsql-custom-rules/src/main/java/com/company/plsql/PlSqlCustomRulesDefinition.java#L20).
+After create the rule, you need to add it to the [check list](https://github.com/felipebz/zpa/blob/3.0.0/plsql-custom-rules/src/main/java/com/company/plsql/PlSqlCustomRulesDefinition.java#L20).
 
 ## Testing the check
 
@@ -92,39 +104,30 @@ Optionally, you can indicate the precise location of the issue using carets (lik
 
 ## Deploy the plugin
 
-Just build the plugin with a standard maven command (`mvn package`) and copy the .jar file created in the target directory to the SonarQube server ($SONARQUBE_HOME/extensions/plugins).
+Just build the plugin and copy the .jar file created in the target directory to the SonarQube server ($SONARQUBE_HOME/extensions/plugins).
 
 # Migrating a plugin from a previous version
 
-If you developed a custom plugin targeting an older version, the pom.xml file probably defines:
+First, update the Maven coordinates:
 
-```xml
-  <dependency>
-    <groupId>org.sonar.plsqlopen</groupId>
-    <artifactId>sonar-plsql-open-plugin</artifactId>
-    <type>sonar-plugin</type>
-    <version>???</version>
-    <scope>provided</scope>
-  </dependency>
+| Old artifact | New artifact |
+|--------------|--------------|
+| `org.sonar.plsqlopen:sonar-plsql-open-plugin` | `com.felipebz.zpa:sonar-zpa-plugin` |
+| `org.sonar.plsqlopen:plsql-checks-testkit` | `com.felipebz.zpa:zpa-checks-testkit` |
 
-  <plugin>
-    <groupId>org.sonarsource.sonar-packaging-maven-plugin</groupId>
-    <artifactId>sonar-packaging-maven-plugin</artifactId>
-    <version>1.18.0.372</version>
-    <extensions>true</extensions>
-    <configuration>
-      <pluginClass>com.company.plsql.PlSqlCustomRulesPlugin</pluginClass>
-      <basePlugin>plsqlopen</basePlugin>
-      <pluginKey>my-rules</pluginKey>
-    </configuration>
-  </plugin>
-```
+Then include a dependency on your preferred test framework. The plsql-custom-rules example uses JUnit 5, but you're free to use whatever fits you.
 
-You need to:
-* Remove the line `<type>sonar-plugin</type>` from the sonar-plsql-open-plugin dependency
-* Remove the line `<basePlugin>plsqlopen</basePlugin>` from sonar-packaging-maven-plugin configuration
-* Declare explicitly every other dependency you need in your pom.xml file. Example: if you need Guava declare a dependency on it, don't use the version packaged in `sonar-plsql-open-plugin`.
+The usage of [SSLR](https://github.com/SonarSource/sslr) was replaced by [FLR](https://github.com/felipebz/flr), which means that most of the previous methods of AstNode won't return a null value anymore. You can use the corresponding "`xxxxOrNull`" method to return a null value if it's needed. To keep the previous behavior you'll need to:
 
-In your classes, you will need to reimport many classes that are now located in the  `org.sonar.plugins.plsqlopen.api.*` package.
-
-The checks also need to be migrated from the old `getPlSqlContext().createViolation()` API to the newer `addIssue`/`addLineIssue`/`addFileIssue` (see example in ["Writing a check"](#writing-a-check)).
+| Replace... | By... |
+|--------------|--------------|
+| getToken | getTokenOrNull |
+| getParent | getParentOrNull |
+| getNextAstNode | getNextAstNodeOrNull |
+| getPreviousAstNode | getPreviousAstNodeOrNull |
+| getNextSibling | getNextSiblingOrNull |
+| getPreviousSibling | getPreviousSiblingOrNull |
+| getFirstChild | getFirstChildOrNull |
+| getLastChild | getLastChildOrNull |
+| getFirstDescendant | getFirstDescendantOrNull |
+| getLastToken | getLastTokenOrNull |
