@@ -115,6 +115,8 @@ First, update the Maven coordinates:
 | `org.sonar.plsqlopen:sonar-plsql-open-plugin` | `com.felipebz.zpa:sonar-zpa-plugin` |
 | `org.sonar.plsqlopen:plsql-checks-testkit` | `com.felipebz.zpa:zpa-checks-testkit` |
 
+Change `sonar-plugin-api` version to 7.6.
+
 Then include a dependency on your preferred test framework. The plsql-custom-rules example uses JUnit 5, but you're free to use whatever fits you.
 
 The usage of [SSLR](https://github.com/SonarSource/sslr) was replaced by [FLR](https://github.com/felipebz/flr), which means that most of the previous methods of AstNode won't return a null value anymore. You can use the corresponding "`xxxxOrNull`" method to return a null value if it's needed. To keep the previous behavior you'll need to:
