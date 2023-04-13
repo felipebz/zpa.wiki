@@ -13,7 +13,7 @@
 
 # Creating a new plugin
 
-The easiest way to extend the SonarQube PL/SQL Community plugin with custom coding rules is to grab the template project from there and import in your favorite IDE: https://github.com/felipebz/zpa/tree/3.0.0/plsql-custom-rules
+The easiest way to extend the SonarQube PL/SQL Community plugin with custom coding rules is to grab the template project from there and import in your favorite IDE: https://github.com/felipebz/zpa/tree/3.2.1/plsql-custom-rules
 
 The example project can be compiled using Maven or Gradle.
 
