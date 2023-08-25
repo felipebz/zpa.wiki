@@ -1,9 +1,3 @@
-**WARNING: the documentation below uses the latest API version. If you want the documentation for older releases, please go to:**
-
-* [Create a plugin with custom rules (version = 2.4.0)](https://github.com/felipebz/zpa/wiki/Create-a-plugin-with-custom-rules-(version--=-2.4.0))
-
-***
-
 # Index
 
 * [Creating a new plugin](#creating-a-new-plugin)
