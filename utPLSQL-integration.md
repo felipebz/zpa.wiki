@@ -17,6 +17,9 @@ To analyze test sources, configure the `sonar.tests` analysis parameter to point
 
 ZPA offers superior support for test files compared to SonarPLSQL, providing full code and symbol highlighting, code analysis, and includes [a few coding rules targeting utPLSQL](https://sonarqube.felipezorzo.com.br/coding_rules?languages=plsqlopen&tags=utplsql). For an example, refer to our [demo project](https://github.com/felipebz/utplSQL-demo-project).
 
+> [!NOTE]
+> Enhanced support for tests and coverage reports is set to arrive in ZPA 3.5.0, as outlined in issue [#156](https://github.com/felipebz/zpa/issues/156).
+
 # Generating test and coverage reports
 
 utPLSQL offers two types of reports that are compatible with SonarQube: `ut_sonar_test_reporter` for test execution data and `ut_coverage_sonar_reporter` for coverage data.
