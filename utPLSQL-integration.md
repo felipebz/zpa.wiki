@@ -42,7 +42,7 @@ You can provide additional parameters for object-file mapping rules, as describe
 
 After generating the reports, set the analysis parameters `sonar.zpa.tests.reportPaths=tests.xml` and `sonar.zpa.coverage.reportPaths=coverage.xml` to import the test and coverage data into SonarQube.
 
-Also, check these [real examples] below (#real-examples).
+Also, check these [real examples](#real-examples) below .
 
 ## Generic instructions for older releases and SonarPLSQL
 
