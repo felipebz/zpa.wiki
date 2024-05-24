@@ -227,7 +227,7 @@ utPLSQL-cli/bin/utplsql run <connection_string> \
   -p='ut3_tester,ut3_user' \
   -source_path=source \
     -owner=ut3_develop \
-  -test_path=test -c \
+  -test_path=test \
     -regex_expression="test/(\w+)(/(\w+))*/(\w+)\.(.{3})$" \
     -owner_subexpression=1 \
     -type_subexpression=5 \
