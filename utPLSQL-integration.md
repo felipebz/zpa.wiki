@@ -218,6 +218,7 @@ Here are some examples that illustrate the differences between generating a test
 ### utPLSQL on SonarCloud
 
 [Source code](https://github.com/utPLSQL/utPLSQ)
+
 [Official dashboard on SonarCloud](https://github.com/utPLSQL/utPLSQL)
 
 utPLSQL-cli command (edited for clarity):
@@ -238,6 +239,7 @@ utPLSQL-cli/bin/utplsql run <connection_string> \
 ### utPLSQL on SonarQube + ZPA
 
 [Source code](https://github.com/utPLSQL/utPLSQ)
+
 [Dashboard on the SonarQube + ZPA dev instance](https://sonarqube.felipezorzo.com.br/dashboard?id=utPLSQL)
 
 utPLSQL-cli command:
@@ -252,6 +254,7 @@ utPLSQL-cli/bin/utplsql run <connection_string> \
 ### utPLSQL-demo-project on SonarCloud
 
 [Source code](https://github.com/utPLSQL/utPLSQL-demo-project)
+
 [Official dashboard on SonarCloud](https://sonarcloud.io/dashboard?id=utPLSQL%3AutPLSQL-demo-project)
 
 utPLSQL-cli command (edited for clarity):
@@ -274,6 +277,7 @@ uutPLSQL-cli/bin/utplsql run <connection_string> \
 ### utPLSQL-demo-project on SonarQube + ZPA
 
 [Source code](https://github.com/felipebz/utPLSQL-demo-project)
+
 [Dashboard on the SonarQube + ZPA dev instance](https://sonarqube.felipezorzo.com.br/dashboard?id=utPLSQL-demo-project)
 
 utPLSQL-cli command:
