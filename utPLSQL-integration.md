@@ -42,6 +42,8 @@ You can provide additional parameters for object-file mapping rules, as describe
 
 After generating the reports, set the analysis parameters `sonar.zpa.tests.reportPaths=tests.xml` and `sonar.zpa.coverage.reportPaths=coverage.xml` to import the test and coverage data into SonarQube.
 
+Also, check these [real examples] below (#real-examples).
+
 ## Generic instructions for older releases and SonarPLSQL
 
 SonarQube analyzes the source code in project files, whereas utPLSQL runs unit tests from the source compiled in the database without knowledge of the project files.
@@ -208,3 +210,75 @@ utplsql \
 ## Advanced cases
 
 Should the project structure not match any examples provided here, you may refer to the [utPLSQL documentation on this subject](http://utplsql.org/utPLSQL/develop/userguide/coverage.html) for a more detailed guide on file mapping.
+
+## Real examples
+
+Here are some examples that illustrate the differences between generating a test and coverage report for SonarCloud and producing an equivalent report for a SonarQube instance with ZPA 3.5.0.
+
+### utPLSQL on SonarCloud
+
+[Source code](https://github.com/utPLSQL/utPLSQ)
+[Official dashboard on SonarCloud](https://github.com/utPLSQL/utPLSQL)
+
+utPLSQL-cli command (edited for clarity):
+```
+utPLSQL-cli/bin/utplsql run <connection_string> \
+  -p='ut3_tester,ut3_user' \
+  -source_path=source \
+    -owner=ut3_develop \
+  -test_path=test -c \
+    -regex_expression="test/(\w+)(/(\w+))*/(\w+)\.(.{3})$" \
+    -owner_subexpression=1 \
+    -type_subexpression=5 \
+    -name_subexpression=4 \
+  -f=ut_coverage_sonar_reporter -o=coverage.xml \
+  -f=ut_sonar_test_reporter     -o=test_results.xml
+```
+
+### utPLSQL on SonarQube + ZPA
+
+[Source code](https://github.com/utPLSQL/utPLSQ)
+[Dashboard on the SonarQube + ZPA dev instance](https://sonarqube.felipezorzo.com.br/dashboard?id=utPLSQL)
+
+utPLSQL-cli command:
+```
+utPLSQL-cli/bin/utplsql run <connection_string> \
+  -p='ut3_tester,ut3_user' \
+  --coverage-schemes=ut3_develop \
+  -f=ut_coverage_sonar_reporter -o=coverage.xml \
+  -f=ut_sonar_test_reporter     -o=test_results.xml
+```
+
+### utPLSQL-demo-project on SonarCloud
+
+[Source code](https://github.com/utPLSQL/utPLSQL-demo-project)
+[Official dashboard on SonarCloud](https://sonarcloud.io/dashboard?id=utPLSQL%3AutPLSQL-demo-project)
+
+utPLSQL-cli command (edited for clarity):
+```
+uutPLSQL-cli/bin/utplsql run <connection_string> \
+  -source_path=source \
+    -regex_expression="(\w+)/(\w+)/(R__)(\w+)\.(\w+)\.(\w+)$" \
+    -owner_subexpression=4 \
+    -name_subexpression=5 \
+    -type_subexpression=6 \
+  -test_path=test \
+    -regex_expression="(\w+)/(\w+)/(\w+)\.(\w+)\.(\w+)$" \
+    -owner_subexpression=3 \
+    -name_subexpression=4 \
+    -type_subexpression=5 \
+  -f=ut_coverage_sonar_reporter -o=coverage.xml \
+  -f=ut_sonar_test_reporter     -o=test_results.xml
+```
+
+### utPLSQL-demo-project on SonarQube + ZPA
+
+[Source code](https://github.com/felipebz/utPLSQL-demo-project)
+[Dashboard on the SonarQube + ZPA dev instance](https://sonarqube.felipezorzo.com.br/dashboard?id=utPLSQL-demo-project)
+
+utPLSQL-cli command:
+```
+utPLSQL-cli/bin/utplsql run <connection_string> \
+  -f=ut_coverage_sonar_reporter -o=coverage.xml \
+  -f=ut_sonar_test_reporter     -o=test_results.xml
+```
