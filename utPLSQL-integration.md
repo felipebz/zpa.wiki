@@ -219,7 +219,7 @@ Here are some examples that illustrate the differences between generating a test
 
 [Source code](https://github.com/utPLSQL/utPLSQ)
 
-[Official dashboard on SonarCloud](https://github.com/utPLSQL/utPLSQL)
+[Official dashboard on SonarCloud](https://sonarcloud.io/summary/new_code?id=utPLSQL)
 
 utPLSQL-cli command (edited for clarity):
 ```
