@@ -39,11 +39,13 @@ After generating the reports, set the analysis parameters `sonar.zpa.tests.repor
 
 Here are some examples that illustrate the differences between generating a test and coverage report for SonarCloud and producing an equivalent report for a SonarQube instance with ZPA 3.5.0.
 
-### utPLSQL on SonarCloud
+### utPLSQL
+
+#### On SonarCloud
 
 [Source code](https://github.com/utPLSQL/utPLSQ)
 
-[Official dashboard on SonarCloud](https://sonarcloud.io/summary/new_code?id=utPLSQL)
+[Official dashboard on SonarCloud](https://sonarcloud.io/summary/overall?id=utPLSQL)
 
 utPLSQL-cli command (edited for clarity):
 ```
@@ -60,11 +62,11 @@ utPLSQL-cli/bin/utplsql run <connection_string> \
   -f=ut_sonar_test_reporter     -o=test_results.xml
 ```
 
-### utPLSQL on SonarQube + ZPA
+#### On SonarQube + ZPA
 
 [Source code](https://github.com/utPLSQL/utPLSQ)
 
-[Dashboard on the SonarQube + ZPA dev instance](https://sonarqube.felipezorzo.com.br/dashboard?id=utPLSQL)
+[Dashboard on the SonarQube + ZPA dev instance](https://sonarqube.felipezorzo.com.br/dashboard?id=utPLSQL&codeScope=overall)
 
 utPLSQL-cli command:
 ```
@@ -75,15 +77,19 @@ utPLSQL-cli/bin/utplsql run <connection_string> \
   -f=ut_sonar_test_reporter     -o=test_results.xml
 ```
 
-### utPLSQL-demo-project on SonarCloud
+***
+
+### utPLSQL-demo-project
+
+#### On SonarCloud
 
 [Source code](https://github.com/utPLSQL/utPLSQL-demo-project)
 
-[Official dashboard on SonarCloud](https://sonarcloud.io/dashboard?id=utPLSQL%3AutPLSQL-demo-project)
+[Official dashboard on SonarCloud](https://sonarcloud.io/summary/overall?id=utPLSQL%3AutPLSQL-demo-project)
 
 utPLSQL-cli command (edited for clarity):
 ```
-uutPLSQL-cli/bin/utplsql run <connection_string> \
+utPLSQL-cli/bin/utplsql run <connection_string> \
   -source_path=source \
     -regex_expression="(\w+)/(\w+)/(R__)(\w+)\.(\w+)\.(\w+)$" \
     -owner_subexpression=4 \
@@ -98,11 +104,29 @@ uutPLSQL-cli/bin/utplsql run <connection_string> \
   -f=ut_sonar_test_reporter     -o=test_results.xml
 ```
 
-### utPLSQL-demo-project on SonarQube + ZPA
+#### On SonarQube + ZPA
 
 [Source code](https://github.com/felipebz/utPLSQL-demo-project)
 
-[Dashboard on the SonarQube + ZPA dev instance](https://sonarqube.felipezorzo.com.br/dashboard?id=utPLSQL-demo-project)
+[Dashboard on the SonarQube + ZPA dev instance](https://sonarqube.felipezorzo.com.br/dashboard?id=utPLSQL-demo-project&codeScope=overall)
+
+utPLSQL-cli command:
+```
+utPLSQL-cli/bin/utplsql run <connection_string> \
+  -f=ut_coverage_sonar_reporter -o=coverage.xml \
+  -f=ut_sonar_test_reporter     -o=test_results.xml
+```
+
+***
+
+### PL/JSON on SonarQube + ZPA
+
+> [!NOTE]
+> Currently, PL/JSON stores some package bodies in the same file as the package spec, as seen in this [example](https://github.com/pljson/pljson/blob/09a54e4e9318af36c6d27f0e7170bd4a376276b2/src/addons/pljson_helper.package.sql#L76). This situation makes it impossible to generate a coverage report that accurately matches the lines of the package body using utPLSQL-cli, resulting in incorrect coverage representation on SonarCloud. However, the ZPA Plugin for SonarQube can support this scenario without any additional configuration, as shown [here](https://sonarqube.felipezorzo.com.br/code?id=pljson&selected=pljson%3Asrc%2Faddons%2Fpljson_helper.package.sql&line=76).
+
+[Source code](https://github.com/pljson/pljson)
+
+[Dashboard on the SonarQube + ZPA dev instance](https://sonarqube.felipezorzo.com.br/dashboard?id=pljson&codeScope=overall)
 
 utPLSQL-cli command:
 ```
