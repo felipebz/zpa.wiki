@@ -7,13 +7,13 @@
 
 # Creating a new plugin
 
-The easiest way to extend the SonarQube PL/SQL Community plugin with custom coding rules is to grab the template project from there and import in your favorite IDE: https://github.com/felipebz/zpa/tree/3.2.1/plsql-custom-rules
+The easiest way to extend the SonarQube PL/SQL Community plugin with custom coding rules is to grab the template project from there and import in your favorite IDE: https://github.com/felipebz/zpa/tree/3.5.1/plsql-custom-rules
 
 The example project can be compiled using Maven or Gradle.
 
 ## Customizing the pom.xml (if you're using Maven)
 
-You probably want to customize some properties in the [pom.xml file](https://github.com/felipebz/zpa/blob/3.0.0/plsql-custom-rules/pom.xml).
+You probably want to customize some properties in the [pom.xml file](https://github.com/felipebz/zpa/blob/3.5.1/plsql-custom-rules/pom.xml).
 
 Properties such as `groupId`, `artifactId`, `version`, `name` and `description` can be freely modified.
 
@@ -23,17 +23,17 @@ It is important to note that the `sonar-packaging-maven-plugin` is required and 
 
 ## Customizing the build.gradle.kts (if you're using Gradle)
 
-You probably want to customize some properties in the [build.gradle.kts file](https://github.com/felipebz/zpa/blob/3.0.0/plsql-custom-rules/build.gradle.kts).
+You probably want to customize some properties in the [build.gradle.kts file](https://github.com/felipebz/zpa/blob/3.5.1/plsql-custom-rules/build.gradle.kts).
 
 Properties such as `group`, `version` and `description` can be freely modified.
 
 The `sonar-plugin-api` dependency represents the minimum version of SonarQube your plugin will support. You also need a `compileOnly` dependency on the `sonar-zpa-plugin` and, optionally, a `testImplementation` dependency on `zpa-checks-testkit` for easier testing.
 
-It is important to note that you'll may need to update the values in [attributes map](https://github.com/felipebz/zpa/blob/3.0.0/plsql-custom-rules/build.gradle.kts#L44) of the `jar` task.
+It is important to note that you'll may need to update the values in [attributes map](https://github.com/felipebz/zpa/blob/3.5.1/plsql-custom-rules/build.gradle.kts#L44) of the `jar` task.
 
 ## Creating the repository
 
-SonarQube groups the rules in repositories, so we need to declare a repository first. You can just change the repository key and name in the [PlSqlCustomRulesDefinition class](https://github.com/felipebz/zpa/blob/3.0.0/plsql-custom-rules/src/main/java/com/company/plsql/PlSqlCustomRulesDefinition.java).
+SonarQube groups the rules in repositories, so we need to declare a repository first. You can just change the repository key and name in the [PlSqlCustomRulesDefinition class](https://github.com/felipebz/zpa/blob/3.5.1/plsql-custom-rules/src/main/java/com/company/plsql/PlSqlCustomRulesDefinition.java).
 
 ## Writing a check
 
@@ -67,7 +67,7 @@ public void visitNode(AstNode node) {
 }
 ```
 
-After create the rule, you need to add it to the [check list](https://github.com/felipebz/zpa/blob/3.0.0/plsql-custom-rules/src/main/java/com/company/plsql/PlSqlCustomRulesDefinition.java#L20).
+After create the rule, you need to add it to the [check list](https://github.com/felipebz/zpa/blob/3.5.1/plsql-custom-rules/src/main/java/com/company/plsql/PlSqlCustomRulesDefinition.java#L20).
 
 ## Testing the check
 
