@@ -15,7 +15,7 @@ Unlike some languages, PL/SQL does not have a standard directory layout for proj
 
 To analyze test sources, configure the `sonar.tests` analysis parameter to point to the directories that contain the test source files.
 
-The ZPA Plugin for SonarQube provides enhanced support for test files over SonarPLSQL, providing full code and symbol highlighting, code analysis, and includes [a few coding rules targeting utPLSQL](https://sonarqube.felipezorzo.com.br/coding_rules?languages=plsqlopen&tags=utplsql). For an example, refer to our [demo project](https://github.com/felipebz/utplSQL-demo-project).
+The ZPA Plugin for SonarQube provides enhanced support for test files compared to SonarPLSQL, providing full code and symbol highlighting, code analysis, and includes [a few coding rules targeting utPLSQL](https://sonarqube.felipezorzo.com.br/coding_rules?languages=plsqlopen&tags=utplsql). For an example, refer to our [demo project](https://github.com/felipebz/utplSQL-demo-project).
 
 # Generating test and coverage reports
 
