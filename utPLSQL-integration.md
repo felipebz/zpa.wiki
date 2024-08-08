@@ -1,5 +1,5 @@
 > [!IMPORTANT]
-> The information from this page has been moved to the "[Importing utPLSQL reports](https://zpa.felipebz.com/docs/sonarqube-plugin/importing-utplsql-reports)" section on the website.
+> The information from this page has been moved to the "[Importing utPLSQL reports](https://zpa.felipebz.com/docs/sonarqube-plugin/importing-utplsql-reports/)" section on the website.
 
 [utPLSQL](https://github.com/utPLSQL/utPLSQL) is a unit testing framework for Oracle PL/SQL and this guide will help you to upload the test results and coverage report to the SonarQube dashboard. Basic knowledge of [SonarScanner](https://docs.sonarqube.org/latest/analysis/scan/sonarscanner/) and [utPLSQL-cli](https://github.com/utPLSQL/utPLSQL-cli) is expected.
 
